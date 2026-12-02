@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nemesis.bluelinktethering'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.nemesis.bluelinktethering'
+        minSdk 19
+        targetSdk 28
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    lint {
+        // This app is sideloaded through NEMESIS, not distributed through Google Play.
+        disable += 'ExpiredTargetSdkVersion'
+    }
+}

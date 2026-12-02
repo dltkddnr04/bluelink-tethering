@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Bluelink Tethering Diagnostics</string>
+    <string name="screen_title">NEMESIS · NETWORK DIAGNOSTICS</string>
+    <string name="screen_subtitle">Read-only snapshot · Android public APIs</string>
+    <string name="refresh_snapshot">Refresh snapshot</string>
+    <string name="export_json">Export JSON…</string>
+</resources>
