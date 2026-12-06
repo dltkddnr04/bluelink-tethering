@@ -56,3 +56,10 @@
 - Android APK 빌드와 lint가 통과했다. lint는 오류 0건, 문자열 리소스 관련 경고 32건을 보고했다. 차량 앱에서 반복 캡처를 실행하거나 USB에 기록하는 실기기 시험은 수행하지 않았다.
 - API 19 기준 v1/v2 서명이 검증됐고 0.2.0과 서명 인증서가 같다. APK의 Gradle 메타데이터는 v1 서명 범위 경고가 남는다.
 - USB와 내부 ZIP의 CRC 및 파일 내용이 일치했다. 동일 입력으로 두 번 생성한 산출물이 바이트 단위로 일치했다. SHA-256은 `2b9a79e263bba405db5b8cba70ad128d78c96345a045bc495a74ea5365ced7cf`이다.
+
+## 0.3.0 GitHub Actions 결과
+
+- [Verify 실행 #3](https://github.com/dltkddnr04/bluelink-tethering/actions/runs/47598586388)은 커밋 `9ad43113413f489dcf06dc46273c9e8ae738d767`에서 호스트와 Android 작업이 모두 통과했다. 호스트 작업은 테스트 28개와 진단 CLI JSON 검증을 통과했다.
+- Android SDK command-line tools, API 35 및 Build Tools 35.0.0 설치 후 APK 빌드와 lint, APK 서명 및 NEMESIS USB ZIP 검증이 통과했다.
+- `bluelink-diagnostics-0.3.0-usb` Actions artifact에 ZIP과 `SHA256SUMS`를 함께 보관했다. CI 산출물 ZIP의 SHA-256은 `325aecc505e2b018354755038460fa682b00ddbbf0061444c1a0b4325e70def5`이다. Actions artifact는 실행 후 90일간 보관된다.
+- CI의 디버그 APK 서명 키는 실행마다 새로 생성되므로 CI ZIP과 로컬 ZIP의 바이트 해시는 다를 수 있다. 양쪽 패키지에는 같은 0.3.0 앱 및 진단 수집기 소스가 포함된다.
