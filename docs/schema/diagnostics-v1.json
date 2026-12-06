@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gen5W diagnostic report v1",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "checks": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/check" }
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": ["id", "source", "status", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "source": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "status": { "enum": ["ok", "unsupported", "permission_denied", "failed"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 512 }
+      }
+    }
+  }
+}

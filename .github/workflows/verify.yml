@@ -22,6 +22,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Install Android SDK command-line tools
+        uses: android-actions/setup-android@v3
       - name: Install pinned Android SDK components
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build diagnostic APK and run Android lint
@@ -33,5 +35,15 @@ jobs:
           python3 tools/build_nemesis_usb.py \
             --apk android/app/build/outputs/apk/debug/app-debug.apk \
             --build-tools "$ANDROID_HOME/build-tools/35.0.0" \
-            --output dist/bluelink-diagnostics-usb.zip
-          unzip -t dist/bluelink-diagnostics-usb.zip
+            --output dist/bluelink-diagnostics-0.3.0-usb.zip
+          unzip -t dist/bluelink-diagnostics-0.3.0-usb.zip
+          shasum -a 256 dist/bluelink-diagnostics-0.3.0-usb.zip | tee dist/SHA256SUMS
+      - name: Upload versioned USB diagnostics package
+        uses: actions/upload-artifact@v4
+        with:
+          name: bluelink-diagnostics-0.3.0-usb
+          path: |
+            dist/bluelink-diagnostics-0.3.0-usb.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 90

@@ -1,7 +1,14 @@
 <resources>
     <string name="app_name">Bluelink Tethering Diagnostics</string>
     <string name="screen_title">NEMESIS · NETWORK DIAGNOSTICS</string>
-    <string name="screen_subtitle">Read-only snapshot · Android public APIs</string>
-    <string name="refresh_snapshot">Refresh snapshot</string>
+    <string name="screen_subtitle">Read-only framework and NEMESIS checks</string>
+    <string name="diagnostics_idle">Ready · diagnostics run only when requested</string>
+    <string name="diagnostics_starting">Starting read-only checks…</string>
+    <string name="collector_running_elapsed">Collecting diagnostics · elapsed (s) %1$d\nNEMESIS may return results when collection ends.</string>
+    <string name="collector_received_checks">Results received: %1$d\nCollecting remaining results…</string>
+    <string name="diagnostics_incomplete">Report incomplete · issues: %1$d · %2$s</string>
+    <string name="diagnostics_complete">Checks completed: %1$d · issues: %2$d · %3$s</string>
+    <string name="capture_phase">Capture selected phase</string>
     <string name="export_json">Export JSON…</string>
+    <string name="delete_capture">Delete selected capture…</string>
 </resources>

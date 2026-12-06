@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T00:00:00Z",
+  "checks": [
+    {"id":"links","source":"ip","status":"ok","summary":"interfaces=3,up=2"},
+    {"id":"ipv6_firewall_features","source":"iptables","status":"unsupported","summary":"reason=query_unavailable"},
+    {"id":"host_guard","source":"shell","status":"permission_denied","summary":"root_required=1"},
+    {"id":"ipv4_routes_detail","source":"ip","status":"failed","summary":"reason=query_unavailable"}
+  ]
+}

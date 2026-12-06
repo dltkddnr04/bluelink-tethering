@@ -13,6 +13,11 @@ APP_ID = "com.nemesis.bluelinktethering"
 ACTIVITY = APP_ID + ".MainActivity"
 PACKAGE_ID = "5w.bluelink.tethering"
 APK_PATH = "app/diagnostics.apk"
+COLLECTOR_PATH = "bin/diagnose.sh"
+TOPOLOGY_PATH = "bin/topology.awk"
+RELATIONSHIPS_PATH = "bin/relationships.awk"
+PACKAGE_SOURCE = Path(__file__).resolve().parents[1] / "package"
+COLLECTOR_SOURCE = PACKAGE_SOURCE / COLLECTOR_PATH
 PACKAGE_PATH = f"packages/{PACKAGE_ID}.zip"
 
 
@@ -46,7 +51,13 @@ path={APK_PATH}
 package={APP_ID}
 component={APP_ID}/{ACTIVITY}
 """
-    package = zip_bytes([("NEMESIS.data", descriptor.encode()), (APK_PATH, apk)])
+    package = zip_bytes([
+        ("NEMESIS.data", descriptor.encode()),
+        (APK_PATH, apk),
+        (COLLECTOR_PATH, COLLECTOR_SOURCE.read_bytes()),
+        (TOPOLOGY_PATH, (PACKAGE_SOURCE / TOPOLOGY_PATH).read_bytes()),
+        (RELATIONSHIPS_PATH, (PACKAGE_SOURCE / RELATIONSHIPS_PATH).read_bytes()),
+    ])
     usb_descriptor = f"[nemesis]\nversion=1.0\ntype=install\npath={PACKAGE_PATH}\n"
     return zip_bytes([("NEMESIS.data", usb_descriptor.encode()), (PACKAGE_PATH, package)])
 

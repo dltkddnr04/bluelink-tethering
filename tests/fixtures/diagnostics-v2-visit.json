@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "captures": [
+    {
+      "capture_id": "00000000-0000-4000-8000-000000000001",
+      "phase": "initial",
+      "generated_at": "2026-12-02T00:01:00Z",
+      "checks": [
+        {
+          "id": "links",
+          "source": "ip",
+          "status": "ok",
+          "summary": "interfaces=4,up=3"
+        },
+        {
+          "id": "collector_status",
+          "source": "collector",
+          "status": "unsupported",
+          "summary": "reason=query_unavailable"
+        }
+      ]
+    },
+    {
+      "capture_id": "00000000-0000-4000-8000-000000000002",
+      "phase": "carplay_connected",
+      "generated_at": "2026-12-02T00:02:00Z",
+      "checks": [
+        {
+          "id": "links",
+          "source": "ip",
+          "status": "ok",
+          "summary": "interfaces=5,up=4"
+        },
+        {
+          "id": "collector_status",
+          "source": "collector",
+          "status": "unsupported",
+          "summary": "reason=query_unavailable"
+        }
+      ]
+    },
+    {
+      "capture_id": "00000000-0000-4000-8000-000000000003",
+      "phase": "comma_wifi_attempt",
+      "generated_at": "2026-12-02T00:03:00Z",
+      "checks": [
+        {
+          "id": "links",
+          "source": "ip",
+          "status": "ok",
+          "summary": "interfaces=6,up=5"
+        },
+        {
+          "id": "collector_status",
+          "source": "collector",
+          "status": "unsupported",
+          "summary": "reason=query_unavailable"
+        }
+      ]
+    },
+    {
+      "capture_id": "00000000-0000-4000-8000-000000000004",
+      "phase": "simultaneous",
+      "generated_at": "2026-12-02T00:04:00Z",
+      "checks": [
+        {
+          "id": "links",
+          "source": "ip",
+          "status": "ok",
+          "summary": "interfaces=7,up=6"
+        },
+        {
+          "id": "collector_status",
+          "source": "collector",
+          "status": "unsupported",
+          "summary": "reason=query_unavailable"
+        }
+      ]
+    }
+  ]
+}
