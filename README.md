@@ -1,4 +1,4 @@
-# 5w-bluelink-tethering
+# gen5w-tether
 
 Hyundai Gen5W의 기존 무선 CarPlay AP와 일반 인터넷 공유가 승인된 셀룰러 업스트림을 사용해 comma four에 표준 Wi-Fi 연결을 제공하는 독립 NEMESIS 패키지 프로젝트다.
 
